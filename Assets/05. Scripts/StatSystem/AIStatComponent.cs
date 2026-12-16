@@ -1,0 +1,300 @@
+using StatSystem;
+using System.Collections.Generic;
+using UnityEngine;
+
+public sealed class AIStatComponent : StatComponentBase, IStatComponent
+{
+    private const int AutoAttackSlot = 0;
+
+    private static readonly Dictionary<StatKey, RuntimeStatValueType> SupportedRuntimeStats = new Dictionary<StatKey, RuntimeStatValueType>
+    {
+        { new StatKey(StatCategory.BaseStat, Stat.TargetingPriority), RuntimeStatValueType.Int },
+
+        { new StatKey(StatCategory.BaseStat, Stat.MaxHealth), RuntimeStatValueType.Float },
+        { new StatKey(StatCategory.BaseStat, Stat.HealthRegen), RuntimeStatValueType.Float },
+        { new StatKey(StatCategory.BaseStat, Stat.MovementSpeed), RuntimeStatValueType.Float },
+        { new StatKey(StatCategory.BasicAttack, Stat.Damage), RuntimeStatValueType.Float },
+        { new StatKey(StatCategory.BasicAttack, Stat.AttackSpeed), RuntimeStatValueType.Float },
+        { new StatKey(StatCategory.BasicAttack, Stat.Range), RuntimeStatValueType.Float },
+        { new StatKey(StatCategory.Economy, Stat.Cost), RuntimeStatValueType.Float },
+    };
+
+    [SerializeField] private AIStatConfig aiStatConfig;
+    [SerializeField] private float cost;
+
+    public bool Init(UnitStatConfig statConfig)
+    {
+        aiStatConfig = statConfig as AIStatConfig;
+        if (aiStatConfig == null)
+        {
+            Debug.LogError($"[AIStatComponent] Invalid config type: {statConfig?.GetType()}");
+            return false;
+        }
+
+        modifiers.Clear();
+
+        targetingPriority = aiStatConfig.TargetingPriority;
+        MaxHealth = aiStatConfig.BaseMaxHealth;
+        healthRegen = aiStatConfig.BaseHealthRegen;
+        movementSpeed = aiStatConfig.BaseMovementSpeed;
+        BasicAttackDamage = aiStatConfig.BaseBasicAttackDamage;
+        BasicAttackSpeed = aiStatConfig.BaseBasicAttackSpeed;
+        BasicAttackRange = aiStatConfig.BaseBasicAttackRange;
+        cost = aiStatConfig.BaseCost;
+        return true;
+    }
+
+    public bool TryGetStat<T>(StatKey key, out T value)
+    {
+        value = default;
+
+        if (!TryGetRuntimeStatValueType(key, out RuntimeStatValueType valueType))
+            return false;
+
+        if (typeof(T) == typeof(int))
+        {
+            if (valueType != RuntimeStatValueType.Int)
+            {
+                Debug.LogWarning($"[AIStatComponent] Type mismatch for stat ({key.category}, {key.stat}). Requested int, actual {valueType}.");
+                return false;
+            }
+
+            if (!TryResolveFinalIntStat(key, out int resolved))
+                return false;
+
+            value = (T)(object)resolved;
+            return true;
+        }
+
+        if (typeof(T) == typeof(float))
+        {
+            if (valueType != RuntimeStatValueType.Float)
+            {
+                Debug.LogWarning($"[AIStatComponent] Type mismatch for stat ({key.category}, {key.stat}). Requested float, actual {valueType}.");
+                return false;
+            }
+
+            if (!TryResolveFinalFloatStat(key, out float resolved))
+                return false;
+
+            value = (T)(object)resolved;
+            return true;
+        }
+
+        Debug.LogWarning($"[AIStatComponent] Unsupported stat type request: {typeof(T).Name}.");
+        return false;
+    }
+
+    public int ApplyStatModifier(StatKey key, StatModifierOperation op, float value)
+    {
+        if (!IsSupportedRuntimeStatKey(key))
+            return -1;
+
+        if (!modifiers.TryGetValue(key, out List<StatModifier> statModifiers) || statModifiers == null)
+        {
+            statModifiers = new List<StatModifier>();
+            modifiers[key] = statModifiers;
+        }
+
+        StatModifier modifier = new StatModifier(op, value);
+        int modifierId = modifier.id;
+        statModifiers.Add(modifier);
+        UpdateStatCache(key);
+        return modifierId;
+    }
+
+    public bool RemoveStatModifier(StatKey key, int modifierId)
+    {
+        if (!IsSupportedRuntimeStatKey(key))
+            return false;
+
+        if (!modifiers.TryGetValue(key, out List<StatModifier> statModifiers) || statModifiers == null)
+            return false;
+
+        int index = statModifiers.FindIndex(mod => mod.id == modifierId);
+        if (index < 0)
+            return false;
+
+        statModifiers.RemoveAt(index);
+        UpdateStatCache(key);
+        return true;
+    }
+
+    public bool UpdateStatModifier(StatKey key, int modifierId, StatModifierOperation newOp, float newValue)
+    {
+        if (!IsSupportedRuntimeStatKey(key))
+            return false;
+
+        if (!modifiers.TryGetValue(key, out List<StatModifier> statModifiers) || statModifiers == null)
+            return false;
+
+        int index = statModifiers.FindIndex(mod => mod.id == modifierId);
+        if (index < 0)
+            return false;
+
+        StatModifier current = statModifiers[index];
+        statModifiers[index] = new StatModifier(current.id, newOp, newValue);
+        UpdateStatCache(key);
+        return true;
+    }
+
+    protected override void UpdateStatCache(StatKey key)
+    {
+        switch (key.category, key.stat)
+        {
+            case (StatCategory.BaseStat, Stat.TargetingPriority):
+                targetingPriority = CalculateFinalStat<int>(key);
+                break;
+            case (StatCategory.BaseStat, Stat.MaxHealth):
+                float previousMaxHealth = MaxHealth;
+                MaxHealth = CalculateFinalStat<float>(key);
+                if (!Mathf.Approximately(previousMaxHealth, MaxHealth))
+                    RaiseMaxHealthChanged(previousMaxHealth, MaxHealth);
+                break;
+            case (StatCategory.BaseStat, Stat.HealthRegen):
+                healthRegen = CalculateFinalStat<float>(key);
+                break;
+            case (StatCategory.BaseStat, Stat.MovementSpeed):
+                movementSpeed = CalculateFinalStat<float>(key);
+                break;
+            case (StatCategory.BasicAttack, Stat.Damage):
+                BasicAttackDamage = CalculateFinalStat<float>(key);
+                break;
+            case (StatCategory.BasicAttack, Stat.AttackSpeed):
+                UpdateAutoAttackSpeedCache(key);
+                break;
+            case (StatCategory.BasicAttack, Stat.Range):
+                BasicAttackRange = CalculateFinalStat<float>(key);
+                RaiseAttackRangeChanged(AutoAttackSlot, BasicAttackRange);
+                break;
+            case (StatCategory.Economy, Stat.Cost):
+                cost = CalculateFinalStat<float>(key);
+                break;
+        }
+    }
+
+    protected override T GetBaseStat<T>(StatKey key)
+    {
+        if (aiStatConfig == null)
+        {
+            Debug.LogError("[AIStatComponent] Cannot resolve base stat. AIStatConfig is null.");
+            return default;
+        }
+
+        if (typeof(T) == typeof(int))
+        {
+            if (TryResolveBaseIntStat(key, out int resolved))
+                return (T)(object)resolved;
+
+            Debug.LogError($"[AIStatComponent] Unsupported int base stat: ({key.category}, {key.stat})");
+            return default;
+        }
+
+        if (typeof(T) == typeof(float))
+        {
+            if (TryResolveBaseFloatStat(key, out float resolved))
+                return (T)(object)resolved;
+
+            Debug.LogError($"[AIStatComponent] Unsupported float base stat: ({key.category}, {key.stat})");
+            return default;
+        }
+
+        Debug.LogWarning($"[AIStatComponent] Unsupported base stat type request: {typeof(T).Name}");
+        return default;
+    }
+
+    protected override bool TryResolveBaseIntStat(StatKey key, out int result)
+    {
+        (bool success, int resolved) = (key.category, key.stat) switch
+        {
+            (StatCategory.BaseStat, Stat.TargetingPriority) => (true, aiStatConfig.TargetingPriority),
+            _ => (false, default)
+        };
+
+        result = resolved;
+        return success;
+    }
+
+    protected override bool TryResolveBaseFloatStat(StatKey key, out float result)
+    {
+        (bool success, float resolved) = (key.category, key.stat) switch
+        {
+            (StatCategory.BaseStat, Stat.MaxHealth) => (true, aiStatConfig.BaseMaxHealth),
+            (StatCategory.BaseStat, Stat.HealthRegen) => (true, aiStatConfig.BaseHealthRegen),
+            (StatCategory.BaseStat, Stat.MovementSpeed) => (true, aiStatConfig.BaseMovementSpeed),
+            (StatCategory.BasicAttack, Stat.Damage) => (true, aiStatConfig.BaseBasicAttackDamage),
+            (StatCategory.BasicAttack, Stat.AttackSpeed) => (true, aiStatConfig.BaseBasicAttackSpeed),
+            (StatCategory.BasicAttack, Stat.Range) => (true, aiStatConfig.BaseBasicAttackRange),
+            (StatCategory.Economy, Stat.Cost) => (true, aiStatConfig.BaseCost),
+            _ => (false, default)
+        };
+
+        result = resolved;
+        return success;
+    }
+
+    protected override bool TryResolveFinalIntStat(StatKey key, out int result)
+    {
+        (bool success, int resolved) = (key.category, key.stat) switch
+        {
+            (StatCategory.BaseStat, Stat.TargetingPriority) => (true, targetingPriority),
+            _ => (false, default)
+        };
+
+        result = resolved;
+        return success;
+    }
+
+    protected override bool TryResolveFinalFloatStat(StatKey key, out float result)
+    {
+        (bool success, float resolved) = (key.category, key.stat) switch
+        {
+            (StatCategory.BaseStat, Stat.MaxHealth) => (true, MaxHealth),
+            (StatCategory.BaseStat, Stat.HealthRegen) => (true, healthRegen),
+            (StatCategory.BaseStat, Stat.MovementSpeed) => (true, movementSpeed),
+            (StatCategory.BasicAttack, Stat.Damage) => (true, BasicAttackDamage),
+            (StatCategory.BasicAttack, Stat.AttackSpeed) => (true, BasicAttackSpeed),
+            (StatCategory.BasicAttack, Stat.Range) => (true, BasicAttackRange),
+            (StatCategory.Economy, Stat.Cost) => (true, cost),
+            _ => (false, default)
+        };
+
+        result = resolved;
+        return success;
+    }
+
+    private bool TryGetRuntimeStatValueType(StatKey key, out RuntimeStatValueType valueType)
+    {
+        if (SupportedRuntimeStats.TryGetValue(key, out valueType))
+            return true;
+
+        Debug.LogWarning($"[AIStatComponent] Unsupported runtime stat key: ({key.category}, {key.stat})");
+        return false;
+    }
+
+    private bool IsSupportedRuntimeStatKey(StatKey key)
+    {
+        return TryGetRuntimeStatValueType(key, out _);
+    }
+
+    private float GetAutoAttackCooldown()
+    {
+        return BasicAttackSpeed > 0.0001f ? 1f / BasicAttackSpeed : float.PositiveInfinity;
+    }
+
+    private void UpdateAutoAttackSpeedCache(StatKey key)
+    {
+        float previousCooldown = GetAutoAttackCooldown();
+        BasicAttackSpeed = CalculateFinalStat<float>(key);
+        float currentCooldown = GetAutoAttackCooldown();
+        if (float.IsInfinity(previousCooldown) || float.IsInfinity(currentCooldown))
+        {
+            if (previousCooldown != currentCooldown)
+                RaiseCooldownChanged(0, currentCooldown);
+            return;
+        }
+
+        if (!Mathf.Approximately(previousCooldown, currentCooldown))
+            RaiseCooldownChanged(AutoAttackSlot, currentCooldown);
+    }
+}

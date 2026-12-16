@@ -1,0 +1,130 @@
+{
+  "events": [
+    {
+      "waveId": 101,
+      "event": {
+        "uiBannerText": "The hero has taken the field.",
+        "audioStinger": null,
+        "vfxPrelude": null,
+        "cameraMove": {
+          "focusTarget": {
+            "x": 404.3,
+            "y": 111.3
+          },
+          "cameraHoldDuration": 2.5
+        }
+      }
+    },
+    {
+      "waveId": 102,
+      "event": {
+        "uiBannerText": "The hero has taken the field.",
+        "audioStinger": null,
+        "vfxPrelude": null,
+        "cameraMove": {
+          "focusTarget": {
+            "x": 405.3,
+            "y": -99.8
+          },
+          "cameraHoldDuration": 2.5
+        }
+      }
+    },
+    {
+      "waveId": 103,
+      "event": {
+        "uiBannerText": "The hero has returned.",
+        "audioStinger": null,
+        "vfxPrelude": null,
+        "cameraMove": {
+          "focusTarget": {
+            "x": 404.3,
+            "y": 111.3
+          },
+          "cameraHoldDuration": 2.5
+        }
+      }
+    },
+    {
+      "waveId": 104,
+      "event": {
+        "uiBannerText": "The hero has returned.",
+        "audioStinger": null,
+        "vfxPrelude": null,
+        "cameraMove": {
+          "focusTarget": {
+            "x": 405.3,
+            "y": -99.8
+          },
+          "cameraHoldDuration": 2.5
+        }
+      }
+    },
+    {
+      "waveId": 105,
+      "event": {
+        "uiBannerText": "The hero has returned.\nPrepare for the final battle!",
+        "audioStinger": null,
+        "vfxPrelude": null,
+        "cameraMove": {
+          "focusTarget": {
+            "x": 405.3,
+            "y": 111.3
+          },
+          "cameraHoldDuration": 2.5
+        }
+      }
+    },
+    {
+      "waveId": 106,
+      "event": {
+        "uiBannerText": "The hero has returned.\nPrepare for the final battle!",
+        "audioStinger": null,
+        "vfxPrelude": null,
+        "cameraMove": {
+          "focusTarget": {
+            "x": 405.3,
+            "y": -99.8
+          },
+          "cameraHoldDuration": 2.5
+        }
+      }
+    },
+    {
+      "waveId": 201,
+      "event": {
+        "uiBannerText": "Enemy cavalry has taken the field!",
+        "audioStinger": "Cavalry_Spawn",
+        "vfxPrelude": null,
+        "cameraMove": null
+      }
+    },
+    {
+      "waveId": 202,
+      "event": {
+        "uiBannerText": "Enemy cavalry has taken the field!",
+        "audioStinger": "Cavalry_Spawn",
+        "vfxPrelude": null,
+        "cameraMove": null
+      }
+    },
+    {
+      "waveId": 203,
+      "event": {
+        "uiBannerText": "Enemy cavalry has taken the field!",
+        "audioStinger": "Cavalry_Spawn",
+        "vfxPrelude": null,
+        "cameraMove": null
+      }
+    },
+    {
+      "waveId": 1001,
+      "event": {
+        "uiBannerText": "An expedition is heading to the shrine.",
+        "audioStinger": "Shrine_Expedition",
+        "vfxPrelude": null,
+        "cameraMove": null
+      }
+    }
+  ]
+}

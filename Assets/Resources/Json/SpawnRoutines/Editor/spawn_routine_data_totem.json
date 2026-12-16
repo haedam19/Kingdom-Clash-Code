@@ -1,0 +1,13 @@
+{
+  "routineName": "TotemSpawn",
+  "specialWaves": [],
+  "routine": [
+    { "time": "00:05", "candidateWaveIDs": [ 1001 ], "_comment": "Totem Wave" },
+
+    { "time": "00:20", "candidateWaveIDs": [ 1, 2, 3 ] },
+    { "time": "00:40", "candidateWaveIDs": [ 1, 2, 3 ] },
+    { "time": "01:00", "candidateWaveIDs": [ 1, 2, 3 ] },
+    { "time": "01:20", "candidateWaveIDs": [ 1, 2, 3 ] },
+    { "time": "01:40", "candidateWaveIDs": [ 1, 2, 3 ] }
+  ]
+}

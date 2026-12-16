@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!78 &1
+TagManager:
+  serializedVersion: 2
+  tags:
+  - enemy
+  - minion
+  - building
+  - activator
+  layers:
+  - Default
+  - TransparentFX
+  - Ignore Raycast
+  - 
+  - Water
+  - UI
+  - Terrain
+  - Castle
+  - Bullet
+  - Minion
+  - Tower
+  - Player
+  - Enemy
+  - EnemySensor
+  - EnemyWeapon
+  - EnemyStatusEffect
+  - Player_Ghost
+  - Ghost
+  - Enemy_Ghost
+  - Minimap
+  - 
+  - Item
+  - 
+  - NPC
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - Blocker
+  - NotRenderedInGameView
+  m_SortingLayers:
+  - name: Default
+    uniqueID: 0
+    locked: 0
+  - name: Units
+    uniqueID: 2072063453
+    locked: 0
+  - name: Foreground Tiles
+    uniqueID: 3989003887
+    locked: 0
+  - name: Effects and Projectiles
+    uniqueID: 2391580345
+    locked: 0
+  - name: Health Bars
+    uniqueID: 1376005345
+    locked: 0
+  - name: UI
+    uniqueID: 766345017
+    locked: 0

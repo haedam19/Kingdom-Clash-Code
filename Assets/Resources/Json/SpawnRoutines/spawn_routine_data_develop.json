@@ -1,0 +1,29 @@
+{
+  "routineName": "TestSpawn",
+  "specialWaves": [
+      {
+        "candidateWaveIDs": [ 201, 202 ],
+        "min": 2,
+        "max": 2,
+        "candidateTimes": [ "01:25", "02:25" ]
+      }
+  ],
+  "routine": [
+    { "time": "00:15", "candidateWaveIDs": [ 1 ] },
+
+    { "time": "00:45", "candidateWaveIDs": [ 101, 102 ], "_comment": "Boss 1" },
+
+    { "time": "01:15", "candidateWaveIDs": [ 6 ], "_comment": "HeavyArmored Wave" },
+
+    { "time": "01:45", "candidateWaveIDs": [ 1001 ], "_comment": "Totem Wave" },
+
+    { "time": "02:15", "candidateWaveIDs": [ 12 ] },
+
+    { "time": "02:45", "candidateWaveIDs": [ 103, 104 ], "_comment": "Boss 2" },
+
+    { "time": "03:15", "candidateWaveIDs": [ 15 ] },
+    { "time": "03:45", "candidateWaveIDs": [ 17 ] },
+
+    { "time": "04:15", "candidateWaveIDs": [ 105, 106 ], "_comment": "Boss 3" }
+  ]
+}

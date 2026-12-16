@@ -1,0 +1,281 @@
+{
+  "comment": "id 0번은 빈 웨이브, 1~99번은 일반 웨이브, 101번 이상은 보스웨이브, 201번 이상은 특수 웨이브, 1000번 이상은 저지대 웨이브에 할당",
+  "waves": [
+    {
+      "id": 0,
+      "spawnLocation": "Lane",
+      "steps": [
+        { "delay": 0.00, "spawns": [             0,            0,            0,            0,            0,            0,            0,            0,            0,            0,            0 ]}
+      ]
+    },
+    {
+      "id": 1,
+      "spawnLocation": "Lane",
+      "steps": [
+        { "delay": 0.00, "spawns": [             0,            0, "E_Swordman",            0,            0,            0,            0, "E_Swordman",            0,            0,            0 ] },
+        { "delay": 1.50, "spawns": [             0, "E_Swordman",            0, "E_Swordman",            0,            0, "E_Swordman",            0, "E_Swordman",            0,            0 ] },
+        { "delay": 1.50, "spawns": [             0,            0,   "E_Archer",            0,            0,            0,            0,   "E_Archer",            0,            0,            0 ] }
+      ]
+    },
+    {
+      "id": 2,
+      "spawnLocation": "Lane",
+      "steps": [
+        { "delay": 0.00, "spawns": [             0, "E_Defender",            0, "E_Defender",            0,            0, "E_Defender",            0, "E_Defender",            0,            0 ] },
+        { "delay": 1.50, "spawns": [             0,            0, "E_Swordman",            0,            0,            0,            0, "E_Swordman",            0,            0,            0 ] },
+        { "delay": 0.75, "spawns": [  "E_Swordman",            0,            0,            0, "E_Swordman", "E_Swordman",            0,            0,            0, "E_Swordman",            0 ] }
+      ]
+    },
+    {
+      "id": 3,
+      "spawnLocation": "Lane",
+      "steps": [
+        { "delay": 0.00, "spawns": [  "E_Swordman",            0, "E_Swordman",            0, "E_Swordman", "E_Swordman",            0, "E_Swordman",            0, "E_Swordman",            0 ] },
+        { "delay": 1.50, "spawns": [             0, "E_Swordman",   "E_Archer", "E_Swordman",            0,            0, "E_Swordman",   "E_Archer", "E_Swordman",            0,            0 ] }
+      ]
+    },
+    {
+      "id": 4,
+      "spawnLocation": "Lane",
+      "steps": [
+        { "delay": 0.00, "spawns": [  "E_Defender",            0, "E_Defender",            0, "E_Defender", "E_Defender",            0, "E_Defender",            0, "E_Defender",            0 ] },
+        { "delay": 1.50, "spawns": [  "E_Swordman", "E_Swordman",            0, "E_Swordman", "E_Swordman", "E_Swordman", "E_Swordman",            0, "E_Swordman", "E_Swordman",            0 ] }
+      ]
+    },
+    {
+      "id": 5,
+      "spawnLocation": "Lane",
+      "steps": [
+        { "delay": 0.00, "spawns": [             0, "E_Swordman",            0, "E_Swordman",            0,            0, "E_Swordman",            0, "E_Swordman",            0,            0 ] },
+        { "delay": 1.50, "spawns": [             0,            0, "E_Defender",            0,            0,            0,            0, "E_Defender",            0,            0,            0 ] },
+        { "delay": 0.75, "spawns": [             0,   "E_Archer",   "E_Archer",   "E_Archer",            0,            0,   "E_Archer",   "E_Archer",   "E_Archer",            0,            0 ] }
+      ]
+    },
+    {
+      "id": 6,
+      "spawnLocation": "Lane",
+      "steps": [
+        { "delay": 0.00, "spawns": [  "E_Swordman",            0,         "HA",            0, "E_Swordman", "E_Swordman",            0,         "HA",            0, "E_Swordman",            0 ] },
+        { "delay": 1.50, "spawns": [  "E_Swordman",            0,            0,            0, "E_Swordman", "E_Swordman",            0,            0,            0, "E_Swordman",            0 ] },
+        { "delay": 1.50, "spawns": [    "E_Archer",            0,   "E_Archer",            0,   "E_Archer",   "E_Archer",            0,   "E_Archer",            0,   "E_Archer",            0 ] }
+      ]
+    },
+    {
+      "id": 7,
+      "spawnLocation": "Lane",
+      "steps": [
+        { "delay": 0.00, "spawns": [             0,            0,            0,            0,            0, "E_Defender",            0, "E_Defender",            0, "E_Defender",            0 ] },
+        { "delay": 1.50, "spawns": [             0,            0,            0,            0,            0,            0,   "E_Archer",            0,   "E_Archer",            0,            0 ] },
+        { "delay": 0.75, "spawns": [  "E_Swordman",            0, "E_Swordman",            0, "E_Swordman",   "E_Archer",            0,   "E_Archer",            0,   "E_Archer",            0 ] }
+      ]
+    },
+    {
+      "id": 8,
+      "spawnLocation": "Lane",
+      "steps": [
+        { "delay": 0.00, "spawns": [  "E_Defender",            0, "E_Defender",            0, "E_Defender",            0,            0,            0,            0,            0,            0 ] },
+        { "delay": 1.50, "spawns": [             0,   "E_Archer",            0,   "E_Archer",            0,            0,            0,            0,            0,            0,            0 ] },
+        { "delay": 0.75, "spawns": [    "E_Archer",            0,   "E_Archer",            0,   "E_Archer", "E_Swordman",            0, "E_Swordman",            0, "E_Swordman",            0 ] }
+      ]
+    },
+    {
+      "id": 9,
+      "spawnLocation": "Lane",
+      "steps": [
+        { "delay": 0.00, "spawns": [             0,            0, "E_Swordman",            0,            0,            0,            0, "E_Swordman",            0,            0,            0 ] },
+        { "delay": 0.75, "spawns": [             0, "E_Swordman",            0, "E_Swordman",            0,            0, "E_Swordman",            0, "E_Swordman",            0,            0 ] },
+        { "delay": 0.75, "spawns": [  "E_Swordman",            0, "E_Defender",            0, "E_Swordman", "E_Swordman",            0, "E_Defender",            0, "E_Swordman",            0 ] },
+        { "delay": 0.75, "spawns": [    "E_Archer",            0,   "E_Archer",            0,   "E_Archer",   "E_Archer",            0,   "E_Archer",            0,   "E_Archer",            0 ] }
+      ]
+    },
+    {
+      "id": 10,
+      "spawnLocation": "Lane",
+      "steps": [
+        { "delay": 0.00, "spawns": [             0, "E_Swordman",            0, "E_Swordman",            0,            0, "E_Swordman",            0, "E_Swordman",            0,            0 ] },
+        { "delay": 0.75, "spawns": [  "E_Swordman",            0, "E_Swordman",            0, "E_Swordman", "E_Swordman",            0, "E_Swordman",            0, "E_Swordman",            0 ] },
+        { "delay": 1.50, "spawns": [    "E_Archer",            0,   "E_Archer",            0,   "E_Archer",   "E_Archer",            0,   "E_Archer",            0,   "E_Archer",            0 ] }
+      ]
+    },
+    {
+      "id": 11,
+      "spawnLocation": "Lane",
+      "steps": [
+        { "delay": 0.00, "spawns": [             0, "E_Swordman",            0, "E_Swordman",            0,            0, "E_Swordman",            0, "E_Swordman",            0,            0 ] },
+        { "delay": 1.50, "spawns": [  "E_Defender",            0, "E_Defender",            0, "E_Defender", "E_Defender",            0, "E_Defender",            0, "E_Defender",            0 ] },
+        { "delay": 0.75, "spawns": [    "E_Archer",            0,   "E_Archer",            0,   "E_Archer",   "E_Archer",            0,   "E_Archer",            0,   "E_Archer",            0 ] }
+      ]
+    },
+    {
+      "id": 12,
+      "spawnLocation": "Lane",
+      "steps": [
+        { "delay": 0.00, "spawns": [             0, "E_Swordman",            0, "E_Swordman",            0,            0,            0,            0,            0,            0,            0 ] },
+        { "delay": 0.75, "spawns": [  "E_Swordman",            0, "E_Swordman",            0, "E_Swordman",            0, "E_Swordman",            0, "E_Swordman",            0,            0 ] },
+        { "delay": 0.75, "spawns": [             0, "E_Swordman",            0, "E_Swordman",            0, "E_Swordman",            0, "E_Swordman",            0, "E_Swordman",            0 ] },
+        { "delay": 0.75, "spawns": [  "E_Defender",            0, "E_Defender",            0, "E_Defender", "E_Defender",            0, "E_Defender",            0, "E_Defender",            0 ] },
+        { "delay": 0.75, "spawns": [    "E_Archer",   "E_Archer",   "E_Archer",   "E_Archer",   "E_Archer",   "E_Archer",   "E_Archer",   "E_Archer",   "E_Archer",   "E_Archer",            0 ] }
+      ]
+    },
+    {
+      "id": 13,
+      "spawnLocation": "Lane",
+      "steps": [
+        { "delay": 0.00, "spawns": [             0, "E_Swordman",            0, "E_Swordman",            0,            0, "E_Swordman",            0, "E_Swordman",            0,            0 ] },
+        { "delay": 0.75, "spawns": [  "E_Swordman",            0, "E_Swordman",            0, "E_Swordman", "E_Swordman",            0, "E_Swordman",            0, "E_Swordman",            0 ] },
+        { "delay": 1.12, "spawns": [             0, "E_Defender",            0, "E_Defender",            0,            0, "E_Defender",            0, "E_Defender",            0,            0 ] },
+        { "delay": 0.75, "spawns": [  "E_Defender",            0, "E_Defender",            0, "E_Defender", "E_Defender",            0, "E_Defender",            0, "E_Defender",            0 ] },
+        { "delay": 0.75, "spawns": [    "E_Archer",            0,   "E_Archer",            0,   "E_Archer",   "E_Archer",            0,   "E_Archer",            0,   "E_Archer",            0 ] }
+      ]
+    },
+    {
+      "id": 14,
+      "spawnLocation": "Lane",
+      "steps": [
+        { "delay": 0.00, "spawns": [             0, "E_Swordman",            0, "E_Swordman",            0,            0, "E_Swordman",            0, "E_Swordman",            0,            0 ] },
+        { "delay": 0.75, "spawns": [  "E_Swordman",            0, "E_Swordman",            0, "E_Swordman", "E_Swordman",            0, "E_Swordman",            0, "E_Swordman",            0 ] },
+        { "delay": 0.75, "spawns": [  "E_Defender", "E_Defender", "E_Defender", "E_Defender", "E_Defender", "E_Defender", "E_Defender", "E_Defender", "E_Defender", "E_Defender",            0 ] },
+        { "delay": 0.75, "spawns": [    "E_Archer",            0,   "E_Archer",            0,   "E_Archer",            0,   "E_Archer",            0,   "E_Archer",            0,            0 ] }
+      ]
+    },
+    {
+      "id": 15,
+      "spawnLocation": "Lane",
+      "steps": [
+        { "delay": 0.00, "spawns": [  "E_Defender", "E_Defender", "E_Defender", "E_Defender", "E_Defender", "E_Defender",            0, "E_Defender",            0, "E_Defender",            0 ] },
+        { "delay": 0.75, "spawns": [             0,   "E_Archer",            0,   "E_Archer",            0, "E_Swordman", "E_Swordman", "E_Swordman", "E_Swordman", "E_Swordman",            0 ] },
+        { "delay": 0.75, "spawns": [  "E_Defender", "E_Defender", "E_Defender", "E_Defender", "E_Defender", "E_Defender", "E_Defender", "E_Defender", "E_Defender", "E_Defender",            0 ] },
+        { "delay": 0.75, "spawns": [    "E_Archer",            0,   "E_Archer",            0,   "E_Archer",            0,   "E_Archer",            0,   "E_Archer",            0,            0 ] }
+      ]
+    },
+    {
+      "id": 16,
+      "spawnLocation": "Lane",
+      "steps": [
+        { "delay": 0.00, "spawns": [             0, "E_Defender",            0, "E_Defender",            0,            0, "E_Defender",            0, "E_Defender",            0,            0 ] },
+        { "delay": 0.75, "spawns": [         "ESM",            0,        "ESM",            0,        "ESM",        "ESM",            0,        "ESM",            0,        "ESM",            0 ] },
+        { "delay": 0.75, "spawns": [    "E_Archer",            0,   "E_Archer",            0,   "E_Archer",   "E_Archer",            0,   "E_Archer",            0,   "E_Archer",            0 ] }
+      ]
+    },
+    {
+      "id": 17,
+      "spawnLocation": "Lane",
+      "steps": [
+        { "delay": 0.00, "spawns": [             0,            0,        "ESM",            0,            0,            0,            0,        "ESM",            0,            0,            0 ] },
+        { "delay": 0.75, "spawns": [             0,        "ESM",            0,        "ESM",            0,            0,        "ESM",            0,        "ESM",            0,            0 ] },
+        { "delay": 0.75, "spawns": [         "ESM",            0,         "HA",            0,        "ESM",        "ESM",            0,         "HA",            0,        "ESM",            0 ] },
+        { "delay": 0.75, "spawns": [         "EAR",            0,        "EAR",            0,        "EAR",        "EAR",            0,        "EAR",            0,        "EAR",            0 ] }
+      ]
+    },
+    {
+      "id": 101,
+      "spawnLocation": "Lane",
+      "steps": [
+        { "delay": 0.00, "spawns": [             0,            0,            0,            0,            0, "E_Defender",            0, "E_Defender",            0, "E_Defender",            0 ] },
+        { "delay": 1.50, "spawns": [             0,            0,      "Boss1",            0,            0,            0,   "E_Archer",            0,   "E_Archer",            0,            0 ] },
+        { "delay": 0.75, "spawns": [  "E_Swordman",            0, "E_Swordman",            0, "E_Swordman",   "E_Archer",            0,   "E_Archer",            0,   "E_Archer",            0 ] }
+      ]
+    },
+    {
+      "id": 102,
+      "spawnLocation": "Lane",
+      "steps": [
+        { "delay": 0.00, "spawns": [ "E_Defender",            0, "E_Defender",            0, "E_Defender",             0,            0,            0,            0,            0,            0 ] },
+        { "delay": 1.50, "spawns": [            0,   "E_Archer",            0,   "E_Archer",            0,             0,            0,      "Boss1",            0,            0,            0 ] },
+        { "delay": 0.75, "spawns": [   "E_Archer",            0,   "E_Archer",            0,   "E_Archer",  "E_Swordman",            0, "E_Swordman",            0, "E_Swordman",            0 ] }
+      ]
+    },
+    {
+      "id": 103,
+      "spawnLocation": "Lane",
+      "steps": [
+        { "delay": 0.00, "spawns": [             0,            0,            0,            0,            0, "E_Defender",            0, "E_Defender",            0, "E_Defender",            0 ] },
+        { "delay": 1.50, "spawns": [             0,            0,      "Boss2",            0,            0,            0,   "E_Archer",            0,   "E_Archer",            0,            0 ] },
+        { "delay": 0.75, "spawns": [  "E_Swordman",            0, "E_Swordman",            0, "E_Swordman",   "E_Archer",            0,   "E_Archer",            0,   "E_Archer",            0 ] }
+      ]
+    },
+    {
+      "id": 104,
+      "spawnLocation": "Lane",
+      "steps": [
+        { "delay": 0.00, "spawns": [ "E_Defender",            0, "E_Defender",            0, "E_Defender",             0,            0,            0,            0,            0,            0 ] },
+        { "delay": 1.50, "spawns": [            0,   "E_Archer",            0,   "E_Archer",            0,             0,            0,      "Boss2",            0,            0,            0 ] },
+        { "delay": 0.75, "spawns": [   "E_Archer",            0,   "E_Archer",            0,   "E_Archer",  "E_Swordman",            0, "E_Swordman",            0, "E_Swordman",            0 ] }
+      ]
+    },
+    {
+      "id": 105,
+      "spawnLocation": "Lane",
+      "steps": [
+        { "delay": 0.00, "spawns": [             0,            0,            0,            0,            0, "E_Defender",            0, "E_Defender",            0, "E_Defender",            0 ] },
+        { "delay": 1.50, "spawns": [             0,            0,      "Boss3",            0,            0,            0,        "EAR",            0,        "EAR",            0,            0 ] },
+        { "delay": 0.75, "spawns": [         "ESM",            0,        "ESM",            0,        "ESM",   "E_Archer",            0,   "E_Archer",            0,   "E_Archer",            0 ] }
+      ]
+    },
+    {
+      "id": 106,
+      "spawnLocation": "Lane",
+      "steps": [
+        { "delay": 0.00, "spawns": [ "E_Defender",            0, "E_Defender",            0, "E_Defender",             0,            0,            0,            0,            0,            0 ] },
+        { "delay": 1.50, "spawns": [            0,        "EAR",            0,        "EAR",            0,             0,            0,      "Boss3",            0,            0,            0 ] },
+        { "delay": 0.75, "spawns": [   "E_Archer",            0,   "E_Archer",            0,   "E_Archer",        "ESM",            0,         "ESM",            0,        "ESM",            0 ] }
+      ]
+    },
+    {
+      "id": 201,
+      "spawnLocation": "Lane",
+      "steps": [
+        { "delay": 0.00, "spawns": [             0,            0, "MB_Cavalry",            0,            0,            0,            0,            0,            0,            0,            0 ] }
+      ]
+    },
+    {
+      "id": 202,
+      "spawnLocation": "Lane",
+      "steps": [
+        { "delay": 0.00, "spawns": [             0,            0,            0,            0,            0,            0,            0, "MB_Cavalry",            0,            0,            0 ] }
+      ]
+    },
+    {
+      "id": 203,
+      "spawnLocation": "Lane",
+      "steps": [
+        { "delay": 0.00, "spawns": [             0,            0, "MB_Cavalry",            0,            0,            0,            0, "MB_Cavalry",            0,            0,            0 ] }
+      ]
+    },
+    {
+      "id": 301,
+      "spawnLocation": "Lane",
+      "steps": [
+        { "delay": 0.00, "spawns": [             0,            0,            0,            0,            0,            0,            0,            0,            0,            0,       "Boss1" ] }
+      ]
+    },
+    {
+      "id": 302,
+      "spawnLocation": "Lane",
+      "steps": [
+        { "delay": 0.00, "spawns": [    "E_Archer",   "E_Archer",   "E_Archer",   "E_Archer",   "E_Archer",   "E_Archer",   "E_Archer",   "E_Archer",   "E_Archer",   "E_Archer",            0 ] },
+        { "delay": 0.75, "spawns": [    "E_Archer",   "E_Archer",   "E_Archer",   "E_Archer",   "E_Archer",   "E_Archer",   "E_Archer",   "E_Archer",   "E_Archer",   "E_Archer",            0 ] }
+      ]
+    },
+    {
+      "id": 1001,
+      "spawnLocation": "LowLand",
+      "steps": [
+        { "delay": 0.00, "spawns": [    "E_Swordman",               0, "MB_Paladin_Combatant",               0,    "E_Swordman" ] },
+        { "delay": 0.75, "spawns": [               0,   "EliteArcher",                      0,   "EliteArcher",               0 ] },
+        { "delay": 0.75, "spawns": [    "E_Swordman",               0,          "EliteArcher",               0,    "E_Swordman" ] },
+        { "delay": 0.75, "spawns": [               0,      "E_Archer",                      0,      "E_Archer",               0 ] }
+      ]
+    },
+    {
+      "id": 1002,
+      "spawnLocation": "LowLand",
+      "steps": [
+        { "delay": 0.00, "spawns": [ "EliteSwordman",               0, "MB_Paladin_Combatant",               0, "EliteSwordman" ] },
+        { "delay": 0.75, "spawns": [               0,   "EliteArcher",                      0,   "EliteArcher",               0 ] },
+        { "delay": 0.75, "spawns": [ "EliteSwordman",               0,          "EliteArcher",               0, "EliteSwordman" ] },
+        { "delay": 0.75, "spawns": [               0, "EliteSwordman",                      0, "EliteSwordman",               0 ] }
+      ]
+    }
+  ]
+}

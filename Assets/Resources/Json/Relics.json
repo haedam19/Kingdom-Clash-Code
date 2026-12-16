@@ -1,0 +1,433 @@
+﻿{
+    "CommonEnd":  1004,
+    "UncommonEnd":  2004,
+    "RareEnd":  3004,
+    "UniqueEnd":  4004,
+    "RelicRarityWeight":  [
+                              14,
+                              4,
+                              1,
+                              1
+                          ],
+    "SynthesisSourceValue":  [
+                                 1,
+                                 2,
+                                 3,
+                                 4
+                             ],
+    "SynthesisOutputThresholds":  [
+                                      0,
+                                      3,
+                                      5,
+                                      8
+                                  ],
+    "Relics":  [
+                   {
+                       "id":  1001,
+                       "category":  "Lord",
+                       "name":  "Relic of Onslaught I",
+                       "description":  "Basic attacks: Damage +10%, Attack Speed +10%.",
+                       "buffs":  [
+                                     {
+                                         "buffType":  "Global",
+                                         "buffTarget":  "Player",
+                                         "buffCategory":  "BasicAttack",
+                                         "buffStat":  "Damage",
+                                         "buffOperation":  "Multiplicative",
+                                         "value":  0.1,
+                                         "duration":  0
+                                     },
+                                     {
+                                         "buffType":  "Global",
+                                         "buffTarget":  "Player",
+                                         "buffCategory":  "BasicAttack",
+                                         "buffStat":  "AttackSpeed",
+                                         "buffOperation":  "Multiplicative",
+                                         "value":  0.1,
+                                         "duration":  0
+                                     }
+                                 ]
+                   },
+                   {
+                       "id":  1002,
+                       "category":  "Turret",
+                       "name":  "Relic of Sentry I",
+                       "description":  "Turrets: Damage +15%, Max Health +15%.",
+                       "buffs":  [
+                                     {
+                                         "buffType":  "Global",
+                                         "buffTarget":  "Turret",
+                                         "buffCategory":  "BasicAttack",
+                                         "buffStat":  "Damage",
+                                         "buffOperation":  "Multiplicative",
+                                         "value":  0.15,
+                                         "duration":  0
+                                     },
+                                     {
+                                         "buffType":  "Global",
+                                         "buffTarget":  "Turret",
+                                         "buffCategory":  "BaseStat",
+                                         "buffStat":  "MaxHealth",
+                                         "buffOperation":  "Multiplicative",
+                                         "value":  0.15,
+                                         "duration":  0
+                                     }
+                                 ]
+                   },
+                   {
+                       "id":  1003,
+                       "category":  "Mercenary",
+                       "name":  "Relic of Legion I",
+                       "description":  "Mercenary hiring cost -10%.",
+                       "buffs":  [
+                                     {
+                                         "buffType":  "Global",
+                                         "buffTarget":  "Player",
+                                         "buffCategory":  "Economy",
+                                         "buffStat":  "MercenaryCostDiscountRate",
+                                         "buffOperation":  "Additive",
+                                         "value":  0.1,
+                                         "duration":  0
+                                     }
+                                 ]
+                   },
+                   {
+                       "id":  1004,
+                       "category":  "Economy",
+                       "name":  "Relic of Wealth I",
+                       "description":  "Attacks and skills: Damage +1 per 400 gold held.",
+                       "buffs":  [
+                                     {
+                                         "buffType":  "Global",
+                                         "buffTarget":  "Player",
+                                         "buffCategory":  "Economy",
+                                         "buffStat":  "GoldBasedBonusDamageRate",
+                                         "buffOperation":  "Additive",
+                                         "value":  0.0025,
+                                         "duration":  0
+                                     }
+                                 ]
+                   },
+                   {
+                       "id":  2001,
+                       "category":  "Lord",
+                       "name":  "Relic of Onslaught II",
+                       "description":  "Basic attacks: Damage +30%, Attack Speed +25%.",
+                       "buffs":  [
+                                     {
+                                         "buffType":  "Global",
+                                         "buffTarget":  "Player",
+                                         "buffCategory":  "BasicAttack",
+                                         "buffStat":  "Damage",
+                                         "buffOperation":  "Multiplicative",
+                                         "value":  0.3,
+                                         "duration":  0
+                                     },
+                                     {
+                                         "buffType":  "Global",
+                                         "buffTarget":  "Player",
+                                         "buffCategory":  "BasicAttack",
+                                         "buffStat":  "AttackSpeed",
+                                         "buffOperation":  "Multiplicative",
+                                         "value":  0.25,
+                                         "duration":  0
+                                     }
+                                 ]
+                   },
+                   {
+                       "id":  2002,
+                       "category":  "Turret",
+                       "name":  "Relic of Sentry II",
+                       "description":  "Turrets: Damage +40%, Health Regeneration +0.1% of Max Health per second.",
+                       "buffs":  [
+                                     {
+                                         "buffType":  "Global",
+                                         "buffTarget":  "Turret",
+                                         "buffCategory":  "BasicAttack",
+                                         "buffStat":  "Damage",
+                                         "buffOperation":  "Multiplicative",
+                                         "value":  0.4,
+                                         "duration":  0
+                                     },
+                                     {
+                                         "buffType":  "Global",
+                                         "buffTarget":  "Turret",
+                                         "buffCategory":  "BaseStat",
+                                         "buffStat":  "HealthRegen",
+                                         "buffOperation":  "Additive",
+                                         "value":  0.1,
+                                         "duration":  0
+                                     }
+                                 ]
+                   },
+                   {
+                       "id":  2003,
+                       "category":  "Mercenary",
+                       "name":  "Relic of Legion II",
+                       "description":  "Mercenaries: Damage +15%, Max Health +15%, Attack Speed +10%.",
+                       "buffs":  [
+                                     {
+                                         "buffType":  "Global",
+                                         "buffTarget":  "Mercenary",
+                                         "buffCategory":  "BasicAttack",
+                                         "buffStat":  "Damage",
+                                         "buffOperation":  "Multiplicative",
+                                         "value":  0.15,
+                                         "duration":  0
+                                     },
+                                     {
+                                         "buffType":  "Global",
+                                         "buffTarget":  "Mercenary",
+                                         "buffCategory":  "BaseStat",
+                                         "buffStat":  "MaxHealth",
+                                         "buffOperation":  "Multiplicative",
+                                         "value":  0.15,
+                                         "duration":  0
+                                     },
+                                     {
+                                         "buffType":  "Global",
+                                         "buffTarget":  "Mercenary",
+                                         "buffCategory":  "BasicAttack",
+                                         "buffStat":  "AttackSpeed",
+                                         "buffOperation":  "Multiplicative",
+                                         "value":  0.1,
+                                         "duration":  0
+                                     }
+                                 ]
+                   },
+                   {
+                       "id":  2004,
+                       "category":  "Economy",
+                       "name":  "Relic of Wealth II",
+                       "description":  "Gold gained from kills and gold drops +10%.",
+                       "buffs":  [
+                                     {
+                                         "buffType":  "Global",
+                                         "buffTarget":  "Player",
+                                         "buffCategory":  "Economy",
+                                         "buffStat":  "CombatGoldGainMultiplier",
+                                         "buffOperation":  "Additive",
+                                         "value":  0.1,
+                                         "duration":  0
+                                     }
+                                 ]
+                   },
+                   {
+                       "id":  3001,
+                       "category":  "Lord",
+                       "name":  "Relic of Onslaught III",
+                       "description":  "Basic attacks: Damage +70%, Attack Range +20%.",
+                       "buffs":  [
+                                     {
+                                         "buffType":  "Global",
+                                         "buffTarget":  "Player",
+                                         "buffCategory":  "BasicAttack",
+                                         "buffStat":  "Damage",
+                                         "buffOperation":  "Multiplicative",
+                                         "value":  0.7,
+                                         "duration":  0
+                                     },
+                                     {
+                                         "buffType":  "Global",
+                                         "buffTarget":  "Player",
+                                         "buffCategory":  "BasicAttack",
+                                         "buffStat":  "Range",
+                                         "buffOperation":  "Multiplicative",
+                                         "value":  0.2,
+                                         "duration":  0
+                                     }
+                                 ]
+                   },
+                   {
+                       "id":  3002,
+                       "category":  "Turret",
+                       "name":  "Relic of Sentry III",
+                       "description":  "Turrets: Damage +80%, Attack Range +20%.",
+                       "buffs":  [
+                                     {
+                                         "buffType":  "Global",
+                                         "buffTarget":  "Turret",
+                                         "buffCategory":  "BasicAttack",
+                                         "buffStat":  "Damage",
+                                         "buffOperation":  "Multiplicative",
+                                         "value":  0.8,
+                                         "duration":  0
+                                     },
+                                     {
+                                         "buffType":  "Global",
+                                         "buffTarget":  "Turret",
+                                         "buffCategory":  "BasicAttack",
+                                         "buffStat":  "Range",
+                                         "buffOperation":  "Multiplicative",
+                                         "value":  0.2,
+                                         "duration":  0
+                                     }
+                                 ]
+                   },
+                   {
+                       "id":  3003,
+                       "category":  "Mercenary",
+                       "name":  "Relic of Legion III",
+                       "description":  "Mercenaries: Damage +30%, Max Health +30%. Mercenaries per lane when hired +1.",
+                       "buffs":  [
+                                     {
+                                         "buffType":  "Global",
+                                         "buffTarget":  "Mercenary",
+                                         "buffCategory":  "BasicAttack",
+                                         "buffStat":  "Damage",
+                                         "buffOperation":  "Multiplicative",
+                                         "value":  0.3,
+                                         "duration":  0
+                                     },
+                                     {
+                                         "buffType":  "Global",
+                                         "buffTarget":  "Mercenary",
+                                         "buffCategory":  "BaseStat",
+                                         "buffStat":  "MaxHealth",
+                                         "buffOperation":  "Multiplicative",
+                                         "value":  0.3,
+                                         "duration":  0
+                                     },
+                                     {
+                                         "buffType":  "Global",
+                                         "buffTarget":  "Player",
+                                         "buffCategory":  "Economy",
+                                         "buffStat":  "MercenaryExtraSpawnCount",
+                                         "buffOperation":  "Additive",
+                                         "value":  1,
+                                         "duration":  0
+                                     }
+                                 ]
+                   },
+                   {
+                       "id":  3004,
+                       "category":  "Economy",
+                       "name":  "Relic of Wealth III",
+                       "description":  "All gold costs -25%.",
+                       "buffs":  [
+                                     {
+                                         "buffType":  "Global",
+                                         "buffTarget":  "Player",
+                                         "buffCategory":  "Economy",
+                                         "buffStat":  "GlobalCostDiscountRate",
+                                         "buffOperation":  "Additive",
+                                         "value":  0.25,
+                                         "duration":  0
+                                     }
+                                 ]
+                   },
+                   {
+                       "id":  4001,
+                       "category":  "Lord",
+                       "name":  "Relic of Onslaught IV",
+                       "description":  "Basic attacks: Damage +150%, Attack Range +40%.",
+                       "buffs":  [
+                                     {
+                                         "buffType":  "Global",
+                                         "buffTarget":  "Player",
+                                         "buffCategory":  "BasicAttack",
+                                         "buffStat":  "Damage",
+                                         "buffOperation":  "Multiplicative",
+                                         "value":  1.5,
+                                         "duration":  0
+                                     },
+                                     {
+                                         "buffType":  "Global",
+                                         "buffTarget":  "Player",
+                                         "buffCategory":  "BasicAttack",
+                                         "buffStat":  "Range",
+                                         "buffOperation":  "Multiplicative",
+                                         "value":  0.4,
+                                         "duration":  0
+                                     }
+                                 ]
+                   },
+                   {
+                       "id":  4002,
+                       "category":  "Turret",
+                       "name":  "Relic of Sentry IV",
+                       "description":  "Turrets: Damage +200%, Max Health +120%.",
+                       "buffs":  [
+                                     {
+                                         "buffType":  "Global",
+                                         "buffTarget":  "Turret",
+                                         "buffCategory":  "BasicAttack",
+                                         "buffStat":  "Damage",
+                                         "buffOperation":  "Multiplicative",
+                                         "value":  2,
+                                         "duration":  0
+                                     },
+                                     {
+                                         "buffType":  "Global",
+                                         "buffTarget":  "Turret",
+                                         "buffCategory":  "BaseStat",
+                                         "buffStat":  "MaxHealth",
+                                         "buffOperation":  "Multiplicative",
+                                         "value":  1.2,
+                                         "duration":  0
+                                     }
+                                 ]
+                   },
+                   {
+                       "id":  4003,
+                       "category":  "Mercenary",
+                       "name":  "Relic of Legion IV",
+                       "description":  "Mercenary hiring cost -30%. Mercenaries per lane when hired +2.",
+                       "buffs":  [
+                                     {
+                                         "buffType":  "Global",
+                                         "buffTarget":  "Player",
+                                         "buffCategory":  "Economy",
+                                         "buffStat":  "MercenaryCostDiscountRate",
+                                         "buffOperation":  "Additive",
+                                         "value":  0.3,
+                                         "duration":  0
+                                     },
+                                     {
+                                         "buffType":  "Global",
+                                         "buffTarget":  "Player",
+                                         "buffCategory":  "Economy",
+                                         "buffStat":  "MercenaryExtraSpawnCount",
+                                         "buffOperation":  "Additive",
+                                         "value":  2,
+                                         "duration":  0
+                                     }
+                                 ]
+                   },
+                   {
+                       "id":  4004,
+                       "category":  "Economy",
+                       "name":  "Relic of Wealth IV",
+                       "description":  "Attacks and skills: Damage +1 per 400 gold held. Gold gained from kills and gold drops +10%. All gold costs -25%.",
+                       "buffs":  [
+                                     {
+                                         "buffType":  "Global",
+                                         "buffTarget":  "Player",
+                                         "buffCategory":  "Economy",
+                                         "buffStat":  "GoldBasedBonusDamageRate",
+                                         "buffOperation":  "Additive",
+                                         "value":  0.0025,
+                                         "duration":  0
+                                     },
+                                     {
+                                         "buffType":  "Global",
+                                         "buffTarget":  "Player",
+                                         "buffCategory":  "Economy",
+                                         "buffStat":  "CombatGoldGainMultiplier",
+                                         "buffOperation":  "Additive",
+                                         "value":  0.1,
+                                         "duration":  0
+                                     },
+                                     {
+                                         "buffType":  "Global",
+                                         "buffTarget":  "Player",
+                                         "buffCategory":  "Economy",
+                                         "buffStat":  "GlobalCostDiscountRate",
+                                         "buffOperation":  "Additive",
+                                         "value":  0.25,
+                                         "duration":  0
+                                     }
+                                 ]
+                   }
+               ]
+}

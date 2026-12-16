@@ -1,0 +1,58 @@
+{
+  "routineName": "RegularSpawn",
+  "specialWaves": [
+      {
+        "candidateWaveIDs": [ 201, 202 ],
+        "min": 2,
+        "max": 2,
+        "candidateTimes": [ "03:00", "05:00", "07:00" ]
+      },
+      {
+        "candidateWaveIDs": [ 201, 202 ],
+        "min": 1,
+        "max": 2,
+        "candidateTimes": [ "09:00", "10:00", "11:00"]
+      }
+  ],
+  "TriggeredWaves": [
+    {
+      "candidateWaveIDs": [ 201, 202 ],
+      "triggerTag": "Totem",
+      "threshold": 2,
+      "delay": 5,
+      "_comment": "Cavalry after the second totem wave completes"
+    }
+  ],
+  "routine": [
+    { "time": "00:15", "candidateWaveIDs": [ 1 ] },
+    { "time": "00:45", "candidateWaveIDs": [ 2, 3, 4, 5 ] },
+    { "time": "01:15", "candidateWaveIDs": [ 2, 3, 4, 5 ] },
+    { "time": "01:45", "candidateWaveIDs": [ 2, 3, 4, 5, 6, 7, 8, 9, 10 ] },
+    { "time": "02:15", "candidateWaveIDs": [ 2, 3, 4, 5, 6, 7, 8, 9, 10 ] },
+    { "time": "02:45", "candidateWaveIDs": [ 4, 5, 6, 7, 8, 9, 10 ] },
+    { "time": "03:15", "candidateWaveIDs": [ 6, 7, 8, 9, 10, 11 ] },
+    { "time": "03:45", "candidateWaveIDs": [ 6, 7, 8, 9, 10, 11 ] },
+
+    { "time": "04:15", "candidateWaveIDs": [ 101, 102 ], "_comment": "Boss 1" },
+
+    { "time": "04:45", "candidateWaveIDs": [ 6, 7, 8, 9, 10, 11 ] },
+    { "time": "05:15", "candidateWaveIDs": [ 9, 10, 11 ] },
+    { "time": "05:45", "candidateWaveIDs": [ 1001 ], "tag": "Totem" },
+    { "time": "06:15", "candidateWaveIDs": [ 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 ] },
+    { "time": "06:45", "candidateWaveIDs": [ 12, 13, 14, 15 ] },
+    { "time": "07:15", "candidateWaveIDs": [ 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 ] },
+    { "time": "07:45", "candidateWaveIDs": [ 12, 13, 14, 15 ] },
+
+    { "time": "08:15", "candidateWaveIDs": [ 103, 104 ], "_comment": "Boss 2" },
+
+    { "time": "08:45", "candidateWaveIDs": [ 12, 13, 14, 15 ] },
+    { "time": "09:15", "candidateWaveIDs": [ 12, 13, 14, 15 ] },
+    { "time": "09:45", "candidateWaveIDs": [ 1002 ], "tag": "Totem" },
+    { "time": "10:15", "candidateWaveIDs": [ 12, 13, 14, 15 ] },
+    { "time": "10:45", "candidateWaveIDs": [ 12, 13, 14, 15 ] },
+    { "time": "11:15", "candidateWaveIDs": [ 12, 13, 14, 15 ] },
+    { "time": "11:45", "candidateWaveIDs": [ 12, 13, 14, 15 ] },
+
+    { "time": "12:15", "candidateWaveIDs": [ 105, 106 ], "_comment": "Boss 3" }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "routineName": "TestSpawn",
+  "specialWaves": [],
+  "routine": [
+    { "time": "00:05", "candidateWaveIDs": [ 101 ], "_comment": "Boss 1" },
+    { "time": "01:05", "candidateWaveIDs": [ 105 ], "_comment": "Boss 3" },
+    { "time": "02:30", "candidateWaveIDs": [ 1 ] }
+  ]
+}

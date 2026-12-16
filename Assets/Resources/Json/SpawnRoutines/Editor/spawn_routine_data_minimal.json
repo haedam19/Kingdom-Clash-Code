@@ -1,0 +1,14 @@
+{
+  "routineName": "TestSpawn",
+  "specialWaves": [
+      {
+        "candidateWaveIDs": [ 201, 202 ],
+        "min": 1,
+        "max": 1,
+        "candidateTimes": [ "01:00" ]
+      }
+  ],
+  "routine": [
+    { "time": "00:05", "candidateWaveIDs": [ 302 ], "_comment": "Archer Mass Wave" }
+  ]
+}

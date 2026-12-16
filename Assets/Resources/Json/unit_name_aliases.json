@@ -1,0 +1,63 @@
+{
+  "map": {
+    "E_Swordman": "E_Swordman",
+    "Swordman": "E_Swordman",
+    "SM": "E_Swordman",
+
+    "E_Defender": "E_Defender",
+    "Defender": "E_Defender",
+    "DF": "E_Defender",
+    "ShieldBearer": "E_Defender",
+    "SB": "E_Defender",
+
+    "E_Archer": "E_Archer",
+    "Archer": "E_Archer",
+    "AR": "E_Archer",
+
+    "E_HeavyArmored": "E_HeavyArmored",
+    "HeavyArmored": "E_HeavyArmored",
+    "HA": "E_HeavyArmored",
+
+    "E_EliteSwordman": "E_EliteSwordman",
+    "EliteSwordman": "E_EliteSwordman",
+    "ESM": "E_EliteSwordman",
+
+    "E_EliteArcher": "E_EliteArcher",
+    "EliteArcher": "E_EliteArcher",
+    "EAR": "E_EliteArcher",
+
+    "Boss1": "Boss_1",
+    "B1": "Boss_1",
+
+    "Boss2": "Boss_2",
+    "B2": "Boss_2",
+
+    "Boss3": "Boss_3",
+    "B3": "Boss_3",
+
+    "MB_Cavalry": "MB_Cavalry",
+    "Cavalry": "MB_Cavalry",
+    "MBC": "MB_Cavalry",
+
+    "MB_Paladin": "MB_Paladin",
+    "Paladin": "MB_Paladin",
+    "MBP": "MB_Paladin",
+
+    "MB_Paladin_Combatant": "MB_Paladin_Combatant",
+    "Paladin_Combatant": "MB_Paladin_Combatant",
+    "MBPC": "MB_Paladin_Combatant",
+
+    "Minion_A": "Minion_A",
+    "Minion-A": "Minion_A",
+
+    "Mercenary_A": "Mercenary_A",
+    "Mercenary-A": "Mercenary_A",
+
+    "Mercenary_B": "Mercenary_B",
+    "Mercenary-B": "Mercenary_B",
+
+    "Mercenary_C": "Mercenary_C",
+    "Mercenary-C": "Mercenary_C"
+  },
+  "_comment": "왼쪽은 데이터에 나올 수 있는 모든 표기(별칭/예전명/약어), 오른쪽은 코드에서 사용하는 논리명"
+}
